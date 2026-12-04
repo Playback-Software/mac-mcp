@@ -59,6 +59,9 @@ MacMCP is in early development, so tools and policy keys may change before 1.0.
 
 ### Fixed
 
+- Accessibility observers retain notification names through registration and are reused across actions to avoid
+  registration crashes. Settling tests use a simulated clock to avoid failures caused by delayed runner wakeups.
+- Usage reports exclude diagnostic probes from real use and keep multiline details on one row.
 - Accessibility notifications count quiet time from delivery, and settle polling stops at the remaining quiet
   interval, avoiding unnecessary delay after an action.
 - `mac_script` refused every allowed app that had a window on macOS 27: its open-documents check required the window

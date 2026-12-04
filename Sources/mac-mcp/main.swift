@@ -26,7 +26,7 @@ import Foundation
 import MacMCPCore
 
 // Must equal the VERSION file at the repo root, which scripts/build.sh reads (a unit test checks).
-let cliVersion = "0.1.1"
+let cliVersion = "0.1.2"
 
 func fail(_ message: String) -> Never {
     FileHandle.standardError.write(Data("mac-mcp: \(message)\n".utf8))
