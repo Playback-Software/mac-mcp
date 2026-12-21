@@ -5,6 +5,8 @@ MacMCP is in early development, so tools and policy keys may change before 1.0.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-20
+
 ### Added
 
 - Local scripting-dictionary discovery with `mac_script action=dictionary app=`, without running code or requesting
@@ -15,11 +17,9 @@ MacMCP is in early development, so tools and policy keys may change before 1.0.
   `--require-consent` for connection-local action consent through form elicitation.
 - `browser=chrome` on `web_*`: a fresh headless Google Chrome profile and incognito context, with web policy checks,
   verified form typing, session-local node IDs, disabled downloads and no local-file uploads.
-
 - Per-client `mac-mcp --background` opt-in: AX actions and verified text writes, guarded PID-targeted keys,
   nonactivating app launches and window-filter screenshots/OCR. Pointer/foreground fallbacks and unsupported
   guard contexts refuse; instructions, tool results and `mac_doctor` identify the mode.
-
 - A kill switch for the person at the Mac: ⌃⇧⌘\ (or the menu bar item's "Stop and pause agents", or `mac-mcp pause`)
   stops the running action and pauses agents. Only `mac-mcp resume` in Terminal resumes. A menu bar item shows when
   an agent is driving; `--hide-indicator` hides it. The pause state survives restarts.
@@ -39,7 +39,6 @@ MacMCP is in early development, so tools and policy keys may change before 1.0.
 
 - Settling listens for accessibility changes and samples less often when notifications are supported. Signature
   verification and polling remain the fallback; notifications alone never prove that the UI is settled.
-
 - `mac_snapshot` output over its budget keeps controls ahead of text, keeps the focused and selected rows and the
   window's bottom controls, collapses runs of similar list rows, and marks each gap.
 - Actions refuse a ref that was never shown (a guessed one); find it with `query=` or a new snapshot.
@@ -60,7 +59,12 @@ MacMCP is in early development, so tools and policy keys may change before 1.0.
 ### Fixed
 
 - Accessibility observers retain notification names through registration and are reused across actions to avoid
-  registration crashes. Settling tests use a simulated clock to avoid failures caused by delayed runner wakeups.
+  registration crashes.
+- Pointer actions on remote Open/Save file panels and their popup menus work again: input is bound to the panel's
+  service processes, but only for a freshly verified panel attached to the target app. Drag destinations are resolved
+  separately and checked against the policy.
+- Finder selections stay readable when a known leaf item repeatedly fails to list its children, provided its name and
+  URL can still be read. Rows, containers and unreadable sidebar or list items still fail closed.
 - Usage reports exclude diagnostic probes from real use and keep multiline details on one row.
 - Accessibility notifications count quiet time from delivery, and settle polling stops at the remaining quiet
   interval, avoiding unnecessary delay after an action.
@@ -143,6 +147,7 @@ accessibility tree.
 - A per-machine `policy.json`, an audit log with typed text redacted, refusals for macOS security prompts and password
   fields, and `mac-mcp doctor`.
 
-[Unreleased]: https://github.com/Playback-Software/mac-mcp/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Playback-Software/mac-mcp/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Playback-Software/mac-mcp/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Playback-Software/mac-mcp/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Playback-Software/mac-mcp/releases/tag/v0.1.0
